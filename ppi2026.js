@@ -258,6 +258,7 @@ const p6 = new Product("Macbook Pro", 1024, 24, 25000, 35, "Notebook");
 {...p6} ];
 console.log(estoque); 
 
+// Desafio 1
 /*
 a) Valor total de todos os produtos em estoque
 b) Ordene produtos por nome (crescente/decrescente)
@@ -320,6 +321,68 @@ const Notebooks = estoque.filter(produto => {
 });
 
 console.log("Notebooks:", Notebooks);
+
+// Desafio 2
+
+
+// Questão 01
+
+const alunos = [
+  { nome: "Ana", notas: [8, 7, 9] },
+  { nome: "Bruno", notas: [5, 6, 5] },
+  { nome: "Carla", notas: [9, 9, 10] },
+  { nome: "Diego", notas: [6, 7, 8] },
+];
+
+const aprovados = alunos
+  .map((aluno) => {
+    const soma = aluno.notas.reduce((total, nota) => total + nota, 0);
+
+    return {
+      nome: aluno.nome,
+      media: soma / aluno.notas.length,
+    };
+  })
+  .filter((aluno) => aluno.media >= 7)
+  .sort((a, b) => b.media - a.media);
+
+console.log(aprovados);
+
+// Questão 02
+
+const filmes = [
+  { titulo: "O Senhor dos Anéis", ano: 2001, genero: "fantasia" },
+  { titulo: "Matrix", ano: 1999, genero: "ficção" },
+  { titulo: "Interestelar", ano: 2014, genero: "ficção" },
+  { titulo: "Divertida Mente", ano: 2015, genero: "animação" },
+];
+
+function buscarFilmes(genero, criterio) {
+  const resultado = filmes
+    .filter((filme) => filme.genero === genero)
+    .sort((a, b) => {
+      if (criterio === "ano") {
+        return b.ano - a.ano;
+      } else {
+        if (a.titulo > b.titulo) {
+          return 1;
+        } else {
+          return -1;
+        }
+      }
+    })
+    .map((filme) => {
+      return `${filme.titulo} (${filme.ano}) - ${filme.genero}`;
+    });
+
+  return resultado;
+}
+
+console.log(buscarFilmes("ficção", "ano"));
+
+
+
+
 
 
 
